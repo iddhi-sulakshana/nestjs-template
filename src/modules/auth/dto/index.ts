@@ -1,4 +1,3 @@
-export * from './signup.dto';
-export * from './signin.dto';
-export * from './token.dto';
-export * from './validate.dto';
+export * from './sign-in.dto';
+export * from './sign-up.dto';
+export * from './refresh-token.dto';

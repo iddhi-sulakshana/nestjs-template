@@ -1,2 +1,2 @@
 export * from './user.entity';
-export * from './userDetails.entity';
+export * from './user-details.entity';

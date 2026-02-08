@@ -1,34 +1,51 @@
-# Use the official Bun image
-FROM oven/bun:1.0-alpine
+# ============================================
+# Build stage
+# ============================================
+FROM oven/bun:1-alpine AS builder
 
-# Set working directory
 WORKDIR /app
 
-# Install system dependencies if required by any of the node packages
-# RUN apk add --no-cache \
-#     python3 \
-#     make \
-#     g++ \
-#     && rm -rf /var/cache/apk/*
-
-# Copy package files
 COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
-# Install Bun globally (if not already available)
-RUN bun --version
-
-# Install dependencies
-RUN bun install
-
-# Copy source code
 COPY . .
+RUN bun run build
 
-# Expose port
+# ============================================
+# Production stage
+# ============================================
+FROM oven/bun:1-alpine AS production
+
+WORKDIR /app
+
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --production
+
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/src/templates ./dist/templates
+
+ENV NODE_ENV=production
+ENV PORT=3000
+
 EXPOSE 3000
 
-# Set environment variables
+CMD ["bun", "run", "dist/main.js"]
+
+# ============================================
+# Development stage
+# ============================================
+FROM oven/bun:1-alpine AS development
+
+WORKDIR /app
+
+COPY package.json bun.lock ./
+RUN bun install
+
+COPY . .
+
 ENV NODE_ENV=development
 ENV PORT=3000
 
-# Start the application with hot reload
-CMD ["bun", "run", "--watch", "src/index.ts"]
+EXPOSE 3000
+
+CMD ["bun", "run", "start:dev"]

@@ -1,17 +1,43 @@
 ---
-description: Core base rules for the backend server project
-alwaysApply: true
+description: Base rules for the NestJS template project
+globs: ["**/*.ts"]
 ---
 
-🚨 Critical Restrictions
+# NestJS Template - Base Rules
 
-- All source code must live inside `src/`.
-- Config file changes require owner approval.
-- No direct DB queries outside repositories.
+## Framework
+- This is a **NestJS 11** application using **TypeORM** with PostgreSQL
+- Runtime: **Bun** (not Node.js)
+- Package manager: **Bun** (use `bun add`, `bun install`, `bun run`)
 
-✅ Required Practices
+## Architecture
+- Follow NestJS modular architecture with dependency injection
+- Each feature module should have: `module.ts`, `controller.ts`, `service.ts`, `dto/`
+- Use decorators for validation (`class-validator`), Swagger docs (`@nestjs/swagger`), and auth (`@nestjs/passport`)
 
-- Always use barrel files for exports.
-- Use enums in DB schema when possible.
-- Wrap risky logic in try/catch with proper ApiError handling.
-- Follow established module structure.
+## Code Style
+- Use Prettier + ESLint (flat config) for formatting
+- Prefer `readonly` for injected dependencies
+- Use `!` definite assignment assertions on entity and DTO properties
+- Use `getOrThrow()` for required config values, `get()` with defaults for optional ones
+
+## File Naming
+- Entities: `*.entity.ts`
+- DTOs: `*.dto.ts`
+- Modules: `*.module.ts`
+- Controllers: `*.controller.ts`
+- Services: `*.service.ts`
+- Guards: `*.guard.ts`
+- Strategies: `*.strategy.ts`
+- Interceptors: `*.interceptor.ts`
+- Filters: `*.filter.ts`
+- Tests: `*.spec.ts` (unit), `*.e2e-spec.ts` (e2e)
+
+## Imports
+- Use relative imports (not `@/` aliases) in source files
+- Group imports: NestJS/third-party first, then local modules
+
+## Testing
+- Use **Vitest** (not Jest) for testing
+- Test files are co-located with source files (`*.spec.ts`)
+- E2E tests go in `test/` directory

@@ -1,10 +1,27 @@
 ---
-description: Database schema and repository rules
-globs: ['src/database/**/*.ts']
-alwaysApply: false
+description: Rules for TypeORM entities and database schema
+globs: ["src/database/**/*.ts"]
 ---
 
-- Add new tables in `src/database/schema/schema.ts`.
-- Always generate & apply migrations via scripts.
-- Entities must use `InferSelectModel` & `InferInsertModel`.
-- All DB access must go through repositories.
+# Database Schema (TypeORM)
+
+## Entities
+- Entities live in `src/database/entities/`
+- Use TypeORM decorators: `@Entity`, `@Column`, `@PrimaryGeneratedColumn`, etc.
+- Use `!` definite assignment on all entity properties
+- Column names use `snake_case`, property names use `camelCase`
+- Always specify `{ name: 'column_name' }` when they differ from property names
+
+## Enums
+- Database enums defined in `src/database/enums/` as TypeScript enums
+- Use `type: 'enum', enum: EnumName` in `@Column` decorator
+
+## Migrations
+- Use TypeORM migration system via CLI
+- Generate: `bun run migration:generate src/database/migrations/MigrationName`
+- Run: `bun run migration:run`
+- Revert: `bun run migration:revert`
+
+## Seeds
+- Seed files in `src/database/seeds/`
+- Run: `bun run seed`

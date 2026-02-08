@@ -1,14 +1,28 @@
 ---
-description: Module structure rules
-globs: ['src/modules/**']
-alwaysApply: false
+description: Rules for NestJS module structure
+globs: ["src/modules/**/*.ts"]
 ---
 
-- Every module must follow:
-  src/modules/{module}/
-  ├── index.ts
-  ├── controllers/
-  ├── services/
-  ├── dto/
-  └── swagger/
-- Swagger must be inside each module under `/swagger/`.
+# Module Structure
+
+Each feature module follows this structure:
+```
+modules/<feature>/
+├── <feature>.module.ts      # Module definition
+├── <feature>.controller.ts  # HTTP endpoints
+├── <feature>.service.ts     # Business logic
+├── <feature>.spec.ts        # Unit tests
+├── dto/                     # Request/Response DTOs
+│   └── *.dto.ts
+└── strategies/              # Passport strategies (auth only)
+    └── *.strategy.ts
+```
+
+## Guidelines
+- Controllers only handle HTTP concerns (decorators, param extraction)
+- Services contain all business logic
+- DTOs use class-validator decorators for validation
+- DTOs use @ApiProperty for Swagger documentation
+- Use `@Public()` decorator for unauthenticated endpoints
+- Use `@Roles()` decorator for role-based access control
+- Use `@CurrentUser()` to extract the authenticated user

@@ -1,47 +1,27 @@
 {
   "compilerOptions": {
-    // Enable latest features
-    "lib": ["ESNext", "DOM"],
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleDetection": "force",
-    "jsx": "react-jsx",
-    "allowJs": false,
-
-    // Bundler mode
-    "moduleResolution": "bundler",
-    "verbatimModuleSyntax": true,
-    "noEmit": false,
-
-    // Best practices
-    "strict": true,
+    "module": "commonjs",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2022",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
     "skipLibCheck": true,
-    "noFallthroughCasesInSwitch": true,
+    "strict": true,
+    "strictNullChecks": true,
     "noImplicitAny": false,
-
-    // Some stricter flags (disabled by default)
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noPropertyAccessFromIndexSignature": false,
-
-    "baseUrl": "./src",
-    "rootDir": "./src",
-    "outDir": "dist",
-    "esModuleInterop": true,
+    "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": true,
-
+    "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["src/*"]
     }
   },
-
-  "include": [
-    "src/**/*",
-    "src/**/*.yaml",
-    "src/**/*.yml",
-    "environment.d.ts",
-    "src/**/*.swagger.yaml",
-    "src/**/*.swagger.yml"
-  ],
-  "exclude": ["**/node_modules", "**/dist", "**/logs", "**/build"]
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "test", "**/*.spec.ts"]
 }

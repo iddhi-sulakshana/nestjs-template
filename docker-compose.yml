@@ -2,6 +2,7 @@ services:
   backend:
     build:
       context: .
+      target: development
     ports:
       - '3000:3000'
     environment:
@@ -9,13 +10,19 @@ services:
       PORT: 3000
       DATABASE_URL: postgresql://postgres:12345@postgres:5432/system-local
       REDIS_URL: redis://redis:6379
+      JWT_SECRET: SuperSecret
+      JWT_EXPIRES_IN: 15m
+      JWT_REFRESH_SECRET: SuperSuperSecret
+      JWT_REFRESH_EXPIRES_IN: 7d
     volumes:
       - .:/app
       - /app/node_modules
       - /app/.bun
     depends_on:
-      - postgres
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     restart: unless-stopped
     healthcheck:
       test:

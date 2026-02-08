@@ -1,11 +1,15 @@
 {
+  "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug Server",
-      "type": "bun",
+      "name": "Debug NestJS",
+      "type": "node",
       "request": "launch",
-      "program": "${workspaceFolder}/src/index.ts",
-      "args": [],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "start:debug"],
+      "console": "integratedTerminal",
+      "restart": true,
+      "sourceMaps": true,
       "cwd": "${workspaceFolder}"
     }
   ]

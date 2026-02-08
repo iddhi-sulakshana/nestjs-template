@@ -1,0 +1,24 @@
+pre-commit:
+  commands:
+    lint-staged:
+      run: bunx lint-staged
+
+commit-msg:
+  commands:
+    commitlint:
+      run: bunx commitlint --edit {1}
+
+pre-push:
+  commands:
+    protect-branches:
+      run: |
+        BRANCH=$(git rev-parse --abbrev-ref HEAD)
+        PROTECTED_BRANCHES="main develop staging production"
+        for branch in $PROTECTED_BRANCHES; do
+          if [ "$BRANCH" = "$branch" ]; then
+            echo "Direct push to '$BRANCH' is not allowed. Use a pull request."
+            exit 1
+          fi
+        done
+    type-check:
+      run: bun run type-check

@@ -1,2 +1,1 @@
-export * as EnumTypes from './types.enums';
-export * as EnumValues from './values.enums';
+export * from './user.enums';
